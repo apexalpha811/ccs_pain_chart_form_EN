@@ -42,8 +42,8 @@
         html { scroll-behavior: smooth; }
         body {
             font-family: var(--font-body);
-            font-size: clamp(13px, 0.9vw + 10px, 15px);
-            line-height: 1.5;
+            font-size: clamp(12px, 0.6vw + 9.5px, 13.5px);
+            line-height: 1.4;
             color: var(--neutral-darkest);
             background: #ececec;
             -webkit-font-smoothing: antialiased;
@@ -71,24 +71,24 @@
 
         /* ============== PAGE HEADER (patient ID, repeats at top of every page) ============== */
         .page-header {
-            padding-bottom: 0.5rem;
-            margin-bottom: 0.75rem;
-            border-bottom: 1.5px solid var(--neutral-darkest);
+            padding-bottom: 0.3rem;
+            margin-bottom: 0.45rem;
+            border-bottom: 1.2px solid var(--neutral-darkest);
         }
         .page-header .hdr-row {
             display: grid;
             grid-template-columns: 1fr 1fr 1fr;
-            gap: 1rem;
+            gap: 0.7rem;
             align-items: baseline;
-            margin-bottom: 0.35rem;
+            margin-bottom: 0.2rem;
         }
         .page-header .hdr-row:last-child { margin-bottom: 0; }
         .page-header .hdr-row.two-col {
             grid-template-columns: 1fr 1fr;
         }
         .page-header .hdr-cell {
-            display: flex; align-items: baseline; gap: 0.4rem;
-            font-size: clamp(13px, 0.5vw + 11px, 16px);
+            display: flex; align-items: baseline; gap: 0.3rem;
+            font-size: clamp(11px, 0.3vw + 10px, 13px);
         }
         .page-header .hdr-cell label {
             font-weight: 600;
@@ -130,21 +130,21 @@
 
         /* ============== PAGE FOOTER (logo + clinic info, every page bottom) ============== */
         .page-masthead-footer {
-            display: flex; align-items: center; gap: 1rem;
-            margin-top: 1.25rem;
-            padding-top: 0.75rem;
-            border-top: 1.5px solid var(--pelorous);
+            display: flex; align-items: center; gap: 0.8rem;
+            margin-top: 0.75rem;
+            padding-top: 0.4rem;
+            border-top: 1.2px solid var(--pelorous);
         }
         .page-masthead-footer .masthead-logo {
-            height: 42px; width: auto; max-width: 160px;
+            height: 28px; width: auto; max-width: 110px;
             object-fit: contain;
             flex-shrink: 0;
         }
         .page-masthead-footer .masthead-contact {
             flex: 1;
-            font-size: 0.75em;
+            font-size: 0.7em;
             color: var(--neutral-dark);
-            line-height: 1.35;
+            line-height: 1.25;
             text-align: right;
         }
         .page-masthead-footer .masthead-contact p { margin: 0; }
@@ -165,52 +165,52 @@
 
         /* ============== PAGE ============== */
         .page {
-            padding: 0.45in 0.4in 0.55in 0.4in;
+            padding: 0.3in 0.35in 0.3in 0.35in;
             border-bottom: 1px dashed var(--neutral-lighter);
             page-break-after: always;
             position: relative;
         }
         .page:last-of-type { border-bottom: 0; }
         .page-label {
-            position: absolute; top: 0.2in; right: 0.4in;
-            font-size: 0.7em; color: var(--neutral);
+            position: absolute; top: 0.15in; right: 0.4in;
+            font-size: 0.65em; color: var(--neutral);
             letter-spacing: 0.1em; text-transform: uppercase;
         }
         .page-title {
             font-family: var(--font-display);
             font-weight: 600;
             color: var(--pelorous-darker);
-            font-size: clamp(15px, 1vw + 10px, 19px);
-            line-height: 1.2;
-            margin-bottom: 0.7rem;
-            padding-bottom: 0.35rem;
-            border-bottom: 1.5px solid var(--pelorous);
+            font-size: clamp(13px, 0.7vw + 9px, 17px);
+            line-height: 1.15;
+            margin-bottom: 0.45rem;
+            padding-bottom: 0.25rem;
+            border-bottom: 1.2px solid var(--pelorous);
         }
         .page-sub {
             font-family: var(--font-display);
             font-style: italic;
             color: var(--tan);
-            font-size: 0.85em;
-            margin-top: 0.1rem;
-            margin-bottom: 0.6rem;
+            font-size: 0.8em;
+            margin-top: 0.05rem;
+            margin-bottom: 0.4rem;
         }
 
         /* ============== SECTIONS ============== */
-        .section { margin: 0.7rem 0; }
+        .section { margin: 0.3rem 0; }
         .section-title {
             font-family: var(--font-display);
             font-weight: 600;
             color: var(--pelorous-darker);
-            font-size: clamp(12px, 0.5vw + 10px, 14px);
+            font-size: clamp(10.5px, 0.3vw + 9px, 12.5px);
             text-transform: uppercase;
-            letter-spacing: 0.06em;
-            margin: 0.55rem 0 0.3rem 0;
-            padding-bottom: 0.15rem;
+            letter-spacing: 0.05em;
+            margin: 0.25rem 0 0.15rem 0;
+            padding-bottom: 0.08rem;
             border-bottom: 1px solid var(--border-light);
         }
 
         /* ============== FORM ROWS ============== */
-        .row { display: grid; gap: 0.5rem; margin-bottom: 0.4rem; }
+        .row { display: grid; gap: 0.3rem; margin-bottom: 0.18rem; }
         .row.r-2 { grid-template-columns: 1fr 1fr; }
         .row.r-3 { grid-template-columns: repeat(3, 1fr); }
         .row.r-4 { grid-template-columns: repeat(4, 1fr); }
@@ -221,26 +221,26 @@
 
         .grp { display: flex; flex-direction: column; }
         .grp label {
-            font-size: 0.65em;
+            font-size: 0.62em;
             font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 0.04em;
             color: var(--neutral-dark);
-            margin-bottom: 0.1rem;
+            margin-bottom: 0.05rem;
         }
 
         /* ============== INPUTS ============== */
         input[type="text"], input[type="tel"], input[type="email"],
         input[type="date"], input[type="number"], textarea, select {
             font-family: inherit;
-            font-size: 0.95em;
-            padding: 0.3rem 0.45rem;
+            font-size: 0.92em;
+            padding: 0.18rem 0.4rem;
             border: 1px solid var(--border);
             border-radius: 4px;
             background: var(--spring-wood);
             color: var(--neutral-darkest);
-            line-height: 1.3;
-            min-height: 1.7rem;
+            line-height: 1.25;
+            min-height: 1.35rem;
             width: 100%;
         }
         input:focus, textarea:focus, select:focus {
@@ -262,8 +262,8 @@
             border-bottom: 1px solid var(--neutral-darkest);
             border-radius: 0;
             background: transparent;
-            padding: 0.1rem 0.2rem;
-            min-height: 1.4rem;
+            padding: 0.05rem 0.2rem;
+            min-height: 1.15rem;
         }
         .line-input:focus {
             border-bottom-color: var(--pelorous);
@@ -273,89 +273,101 @@
 
         /* Inline colon-label combo: "Patient Name: [input]" */
         .inline {
-            display: flex; align-items: baseline; gap: 0.4rem;
+            display: flex; align-items: baseline; gap: 0.3rem;
             flex-wrap: wrap;
-            margin-bottom: 0.35rem;
+            margin-bottom: 0.25rem;
         }
-        .inline > label { font-weight: 600; font-size: 0.85em; white-space: nowrap; color: var(--neutral-darkest); }
-        .inline > input { flex: 1; min-width: 8rem; }
+        .inline > label { font-weight: 600; font-size: 0.82em; white-space: nowrap; color: var(--neutral-darkest); }
+        .inline > input { flex: 1; min-width: 6rem; }
 
         /* ============== CHECKBOXES ============== */
         .chk {
-            display: inline-flex; align-items: center; gap: 0.3rem;
-            font-size: 0.88em;
+            display: inline-flex; align-items: center; gap: 0.25rem;
+            font-size: 0.82em;
             cursor: pointer;
             user-select: none;
-            margin-right: 0.5rem;
+            margin-right: 0.4rem;
         }
         .chk input[type="checkbox"] {
-            width: 14px; height: 14px;
+            width: 11px; height: 11px;
             accent-color: var(--pelorous);
             cursor: pointer;
             flex-shrink: 0;
         }
         .chk-list {
-            display: flex; flex-wrap: wrap; gap: 0.4rem 0.8rem;
-            margin: 0.25rem 0;
+            display: flex; flex-wrap: wrap; gap: 0.2rem 0.6rem;
+            margin: 0.15rem 0;
         }
         .chk-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 0.25rem 0.8rem;
-            margin: 0.25rem 0;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 0.15rem 0.6rem;
+            margin: 0.15rem 0;
         }
 
         /* ============== TABLES ============== */
         table {
             width: 100%;
             border-collapse: collapse;
-            margin: 0.4rem 0;
-            font-size: 0.85em;
+            margin: 0.2rem 0;
+            font-size: 0.72em;
         }
         thead { background: var(--pelorous-darker); color: var(--white); }
         th {
-            padding: 0.3rem 0.4rem;
+            padding: 0.12rem 0.3rem;
             text-align: left;
             font-weight: 600;
             font-size: 0.85em;
             border: 1px solid var(--pelorous-darker);
+            line-height: 1.15;
         }
         td {
-            padding: 0.15rem;
+            padding: 0.04rem 0.06rem;
             border: 1px solid var(--border);
             background: var(--spring-wood);
             vertical-align: middle;
+            line-height: 1.15;
         }
-        td input { background: transparent; border: 0; padding: 0.2rem 0.3rem; min-height: 1.5rem; }
+        td input { background: transparent; border: 0; padding: 0.06rem 0.2rem; min-height: 0.95rem; font-size: 0.95em; }
         td input:focus { background: #fff; box-shadow: inset 0 0 0 2px rgba(75,190,198,0.15); }
 
         /* ============== INFO BOXES / LEGAL TEXT ============== */
         .legal {
             background: var(--spring-wood);
             border-left: 3px solid var(--pelorous);
-            padding: 0.5rem 0.75rem;
-            margin: 0.5rem 0;
-            font-size: 0.82em;
-            line-height: 1.45;
+            padding: 0.35rem 0.6rem;
+            margin: 0.35rem 0;
+            font-size: 0.76em;
+            line-height: 1.35;
             color: var(--neutral-darkest);
         }
-        .legal p { margin-bottom: 0.4rem; }
+        .legal p { margin-bottom: 0.25rem; }
         .legal p:last-child { margin-bottom: 0; }
         .legal strong { color: var(--pelorous-darker); }
 
-        ol.numbered, ul.bulleted { margin: 0.4rem 0 0.4rem 1.4rem; font-size: 0.88em; }
-        ol.numbered li, ul.bulleted li { margin-bottom: 0.3rem; line-height: 1.4; }
+        ol.numbered, ul.bulleted { margin: 0.25rem 0 0.25rem 1.2rem; font-size: 0.82em; }
+        ol.numbered li, ul.bulleted li { margin-bottom: 0.18rem; line-height: 1.3; }
+
+        /* ============== SUPER-LARGE RIGHTS BODY ============== */
+        /* Body text on Patient Rights/Responsibilities — large for readability.
+           Headings (.section-title, .page-title) stay normal size per user request. */
+        .rights-body {
+            font-size: clamp(14px, 0.5vw + 12px, 17px);
+            line-height: 1.55;
+        }
+        ol.numbered.rights-body li, ol.numbered.rights-body { font-size: inherit; }
+        ol.numbered.rights-body li { margin-bottom: 0.4rem; }
 
         /* ============== SIGNATURE BLOCKS ============== */
-        .sig-row { display: grid; gap: 0.8rem; margin: 0.5rem 0; }
+        .sig-row { display: grid; gap: 0.5rem; margin: 0.25rem 0; }
         .sig-row.two { grid-template-columns: 1fr 1fr; }
         .sig-row.three { grid-template-columns: 2fr 1fr 1fr; }
         .sig {
             display: flex; flex-direction: column;
         }
-        .sig input { border: 0; border-bottom: 1px solid var(--neutral-darkest); border-radius: 0; background: transparent; padding: 0.3rem 0.1rem 0.2rem; min-height: 1.8rem; }
+        .sig input { border: 0; border-bottom: 1px solid var(--neutral-darkest); border-radius: 0; background: transparent; padding: 0.12rem 0.1rem 0.06rem; min-height: 1.05rem; }
         .sig input:focus { border-bottom-color: var(--pelorous); background: rgba(75,190,198,0.05); box-shadow: none; }
-        .sig-label { font-size: 0.7em; text-align: center; color: var(--neutral-dark); margin-top: 0.15rem; line-height: 1.1; }
+        .sig-label { font-size: 0.62em; text-align: center; color: var(--neutral-dark); margin-top: 0.05rem; line-height: 1; }
 
         @media (max-width: 600px) {
             .sig-row.two, .sig-row.three { grid-template-columns: 1fr; }
@@ -444,12 +456,12 @@
         .btn-secondary:hover { background: var(--pelorous-darker); color: var(--white); }
 
         /* ============== PRINT — MIRROR SCREEN ============== */
-        @page { size: letter; margin: 0.4in; }
+        @page { size: letter; margin: 0; }
         @media print {
             body { background: #fff; font-size: 11px; }
-            .masthead { padding-left: 0; padding-right: 0; }
             .container { box-shadow: none; margin: 0; max-width: 100%; padding: 0; }
-            .page { padding: 0; border-bottom: 0; page-break-after: always; }
+            /* Keep .page padding so coordinates align: padding is part of CSS layout */
+            .page { padding: 0.3in 0.35in 0.35in 0.35in; border-bottom: 0; page-break-after: always; }
             .page:last-of-type { page-break-after: auto; }
             .actions, .actions * { display: none !important; }
             input[readonly], input.locked { background: transparent; color: var(--neutral-darkest); }
@@ -478,7 +490,7 @@
                 <div class="hdr-cell"><label>Date of Procedure:</label><input type="date" data-shared="dop" name="dop"></div>
             </div>
         </div>
-        <div class="page-label">Page 1 of 21</div>
+        <div class="page-label">Page 1 of 20</div>
         <h2 class="page-title">Pre-Operative Phone Call</h2>
 
         <!-- Additional page-1-specific fields -->
@@ -492,14 +504,10 @@
                 <input type="text" name="p1_anesthesia_type">
             </div>
         </div>
-        <div class="row r-2">
+        <div class="row">
             <div class="inline">
                 <label>Procedure:</label>
-                <input type="text" name="p1_procedure">
-            </div>
-            <div class="inline">
-                <label>Procedure Date:</label>
-                <input type="date" name="p1_procedure_date">
+                <input type="text" data-shared="procedure" name="procedure">
             </div>
         </div>
 
@@ -511,9 +519,33 @@
                 <label class="chk"><input type="checkbox" name="p1_ride_no"> No</label>
                 <label class="chk"><input type="checkbox" name="p1_ride_na"> N/A (Local Only)</label>
             </div>
+        </div>
+        <div class="row r-3">
+            <div class="inline">
+                <label>Ride Name:</label>
+                <input type="text" name="p1_ride_name">
+            </div>
+            <div class="inline">
+                <label>Relationship:</label>
+                <input type="text" name="p1_ride_relationship">
+            </div>
             <div class="inline">
                 <label>Ride Contact Phone #:</label>
                 <input type="tel" name="p1_ride_phone">
+            </div>
+        </div>
+        <div class="row r-2">
+            <div class="inline" style="gap:0.5rem;">
+                <label>Arrival Time:</label>
+                <input type="text" name="p1_arrival_time" style="max-width:6rem;" placeholder="HH:MM">
+                <label class="chk"><input type="checkbox" name="p1_arrival_am"> AM</label>
+                <label class="chk"><input type="checkbox" name="p1_arrival_pm"> PM</label>
+            </div>
+            <div class="inline" style="gap:0.5rem;">
+                <label>Procedure Start Time:</label>
+                <input type="text" name="p1_proc_start_time" style="max-width:6rem;" placeholder="HH:MM">
+                <label class="chk"><input type="checkbox" name="p1_proc_start_am"> AM</label>
+                <label class="chk"><input type="checkbox" name="p1_proc_start_pm"> PM</label>
             </div>
         </div>
 
@@ -540,16 +572,7 @@
         <p class="small">Wear comfortable clothing (e.g., button-up shirt, loose pants, and flat shoes). Do not wear jewelry, contact lenses, or body piercings. Bring glasses if needed and a sweater or jacket for comfort.</p>
 
         <h3 class="section-title">Contact After Surgery</h3>
-        <p class="small">You must provide us with a telephone number that you can be reached at for 24 hours after surgery.</p>
-
-        <h3 class="section-title">Arrival Time</h3>
-        <p class="small">It is of the utmost importance that you arrive on time.</p>
-        <div class="inline" style="gap:0.6rem;">
-            <label>Arrival Time:</label>
-            <input type="text" name="p1_arrival_time" style="max-width:8rem;" placeholder="HH:MM">
-            <label class="chk"><input type="checkbox" name="p1_arrival_am"> AM</label>
-            <label class="chk"><input type="checkbox" name="p1_arrival_pm"> PM</label>
-        </div>
+        <p class="small">You must provide us with a telephone number that you can be reached at for 24 hours after surgery. It is of the utmost importance that you arrive on time (see Arrival Time above).</p>
 
         <h3 class="section-title">Leave All Valuables at Home</h3>
         <p class="small">Including handbags, jewelry, and watch, or leave them with a responsible adult.</p>
@@ -603,7 +626,7 @@
                 <div class="hdr-cell"><label>Date of Procedure:</label><input type="date" data-shared="dop" class="locked" readonly></div>
             </div>
         </div>
-        <div class="page-label">Page 2 of 21</div>
+        <div class="page-label">Page 2 of 20</div>
         <h2 class="page-title">Post-Operative Patient Contact</h2>
 
         <div class="row r-2">
@@ -699,7 +722,7 @@
                 <div class="hdr-cell"><label>Date of Procedure:</label><input type="date" data-shared="dop" class="locked" readonly></div>
             </div>
         </div>
-        <div class="page-label">Page 3 of 21</div>
+        <div class="page-label">Page 3 of 20</div>
         <h2 class="page-title">Patient Information Face Sheet</h2>
 
         <div class="row r-2">
@@ -787,17 +810,17 @@
                 <div class="hdr-cell"><label>Date of Procedure:</label><input type="date" data-shared="dop" class="locked" readonly></div>
             </div>
         </div>
-        <div class="page-label">Page 4 of 21</div>
+        <div class="page-label">Page 4 of 20</div>
         <h2 class="page-title">Surgical / Procedure Consent and Authorization</h2>
         <p class="page-sub">Ambulatory Surgery Center</p>
 
         <div class="row r-2">
-            <div class="grp"><label>Patient Name</label><input type="text" class="line-input" name="p4_patient_name"></div>
-            <div class="grp"><label>Physician / Surgeon</label><input type="text" class="line-input" name="p4_surgeon"></div>
+            <div class="grp"><label>Patient Name</label><input type="text" class="line-input locked" data-shared="patient_name" readonly></div>
+            <div class="grp"><label>Physician / Surgeon</label><input type="text" class="line-input locked" data-shared="surgeon" readonly></div>
         </div>
         <div class="grp">
-            <label>Procedure / Operation</label>
-            <input type="text" class="line-input" name="p4_procedure">
+            <label>Procedure</label>
+            <input type="text" class="line-input locked" data-shared="procedure" readonly>
         </div>
 
         <div class="legal">
@@ -857,7 +880,7 @@
                 <div class="hdr-cell"><label>Date of Procedure:</label><input type="date" data-shared="dop" class="locked" readonly></div>
             </div>
         </div>
-        <div class="page-label">Page 5 of 21</div>
+        <div class="page-label">Page 5 of 20</div>
         <h2 class="page-title">Patient Consent to Anesthesia</h2>
 
         <h3 class="section-title">Anesthesia Consent</h3>
@@ -920,7 +943,7 @@
                 <div class="hdr-cell"><label>Date of Procedure:</label><input type="date" data-shared="dop" class="locked" readonly></div>
             </div>
         </div>
-        <div class="page-label">Page 6 of 21</div>
+        <div class="page-label">Page 6 of 20</div>
         <h2 class="page-title">Acknowledgement</h2>
         <p class="page-sub">Culver City Surgical Specialists</p>
 
@@ -969,7 +992,7 @@
                 <div class="hdr-cell"><label>Date of Procedure:</label><input type="date" data-shared="dop" class="locked" readonly></div>
             </div>
         </div>
-        <div class="page-label">Page 7 of 21</div>
+        <div class="page-label">Page 7 of 20</div>
         <h2 class="page-title">Patient Discharge Instructions</h2>
 
         <ol class="numbered">
@@ -1055,7 +1078,7 @@
                 <div class="hdr-cell"><label>Date of Procedure:</label><input type="date" data-shared="dop" class="locked" readonly></div>
             </div>
         </div>
-        <div class="page-label">Page 8 of 21</div>
+        <div class="page-label">Page 8 of 20</div>
         <h2 class="page-title">My Medication Record</h2>
         <p class="page-sub">Mi Registro de Medicamentos</p>
 
@@ -1112,6 +1135,17 @@
                 <tr><td><input type="text" name="p8_m5_name"></td><td><input type="text" name="p8_m5_for"></td><td><input type="text" name="p8_m5_dose"></td><td><input type="text" name="p8_m5_freq"></td><td><input type="text" name="p8_m5_md"></td><td><input type="text" name="p8_m5_disc"></td><td><input type="text" name="p8_m5_resume"></td></tr>
                 <tr><td><input type="text" name="p8_m6_name"></td><td><input type="text" name="p8_m6_for"></td><td><input type="text" name="p8_m6_dose"></td><td><input type="text" name="p8_m6_freq"></td><td><input type="text" name="p8_m6_md"></td><td><input type="text" name="p8_m6_disc"></td><td><input type="text" name="p8_m6_resume"></td></tr>
                 <tr><td><input type="text" name="p8_m7_name"></td><td><input type="text" name="p8_m7_for"></td><td><input type="text" name="p8_m7_dose"></td><td><input type="text" name="p8_m7_freq"></td><td><input type="text" name="p8_m7_md"></td><td><input type="text" name="p8_m7_disc"></td><td><input type="text" name="p8_m7_resume"></td></tr>
+                <tr><td><input type="text" name="p8_m8_name"></td><td><input type="text" name="p8_m8_for"></td><td><input type="text" name="p8_m8_dose"></td><td><input type="text" name="p8_m8_freq"></td><td><input type="text" name="p8_m8_md"></td><td><input type="text" name="p8_m8_disc"></td><td><input type="text" name="p8_m8_resume"></td></tr>
+                <tr><td><input type="text" name="p8_m9_name"></td><td><input type="text" name="p8_m9_for"></td><td><input type="text" name="p8_m9_dose"></td><td><input type="text" name="p8_m9_freq"></td><td><input type="text" name="p8_m9_md"></td><td><input type="text" name="p8_m9_disc"></td><td><input type="text" name="p8_m9_resume"></td></tr>
+                <tr><td><input type="text" name="p8_m10_name"></td><td><input type="text" name="p8_m10_for"></td><td><input type="text" name="p8_m10_dose"></td><td><input type="text" name="p8_m10_freq"></td><td><input type="text" name="p8_m10_md"></td><td><input type="text" name="p8_m10_disc"></td><td><input type="text" name="p8_m10_resume"></td></tr>
+                <tr><td><input type="text" name="p8_m11_name"></td><td><input type="text" name="p8_m11_for"></td><td><input type="text" name="p8_m11_dose"></td><td><input type="text" name="p8_m11_freq"></td><td><input type="text" name="p8_m11_md"></td><td><input type="text" name="p8_m11_disc"></td><td><input type="text" name="p8_m11_resume"></td></tr>
+                <tr><td><input type="text" name="p8_m12_name"></td><td><input type="text" name="p8_m12_for"></td><td><input type="text" name="p8_m12_dose"></td><td><input type="text" name="p8_m12_freq"></td><td><input type="text" name="p8_m12_md"></td><td><input type="text" name="p8_m12_disc"></td><td><input type="text" name="p8_m12_resume"></td></tr>
+                <tr><td><input type="text" name="p8_m13_name"></td><td><input type="text" name="p8_m13_for"></td><td><input type="text" name="p8_m13_dose"></td><td><input type="text" name="p8_m13_freq"></td><td><input type="text" name="p8_m13_md"></td><td><input type="text" name="p8_m13_disc"></td><td><input type="text" name="p8_m13_resume"></td></tr>
+                <tr><td><input type="text" name="p8_m14_name"></td><td><input type="text" name="p8_m14_for"></td><td><input type="text" name="p8_m14_dose"></td><td><input type="text" name="p8_m14_freq"></td><td><input type="text" name="p8_m14_md"></td><td><input type="text" name="p8_m14_disc"></td><td><input type="text" name="p8_m14_resume"></td></tr>
+                <tr><td><input type="text" name="p8_m15_name"></td><td><input type="text" name="p8_m15_for"></td><td><input type="text" name="p8_m15_dose"></td><td><input type="text" name="p8_m15_freq"></td><td><input type="text" name="p8_m15_md"></td><td><input type="text" name="p8_m15_disc"></td><td><input type="text" name="p8_m15_resume"></td></tr>
+                <tr><td><input type="text" name="p8_m16_name"></td><td><input type="text" name="p8_m16_for"></td><td><input type="text" name="p8_m16_dose"></td><td><input type="text" name="p8_m16_freq"></td><td><input type="text" name="p8_m16_md"></td><td><input type="text" name="p8_m16_disc"></td><td><input type="text" name="p8_m16_resume"></td></tr>
+                <tr><td><input type="text" name="p8_m17_name"></td><td><input type="text" name="p8_m17_for"></td><td><input type="text" name="p8_m17_dose"></td><td><input type="text" name="p8_m17_freq"></td><td><input type="text" name="p8_m17_md"></td><td><input type="text" name="p8_m17_disc"></td><td><input type="text" name="p8_m17_resume"></td></tr>
+                <tr><td><input type="text" name="p8_m18_name"></td><td><input type="text" name="p8_m18_for"></td><td><input type="text" name="p8_m18_dose"></td><td><input type="text" name="p8_m18_freq"></td><td><input type="text" name="p8_m18_md"></td><td><input type="text" name="p8_m18_disc"></td><td><input type="text" name="p8_m18_resume"></td></tr>
             </tbody>
         </table>
         <p class="small muted mb-md">Please ask for an additional page if needed.</p>
@@ -1149,11 +1183,15 @@
                 <div class="hdr-cell"><label>Date of Procedure:</label><input type="date" data-shared="dop" class="locked" readonly></div>
             </div>
         </div>
-        <div class="page-label">Page 9 of 21</div>
+        <div class="page-label">Page 9 of 20</div>
         <h2 class="page-title">Insurance Verification Form</h2>
-        <p class="page-sub">Attorney / Workers Comp Info</p>
 
+        <h3 class="section-title">Attorney / Workers Comp Info</h3>
         <div class="row r-2">
+            <div class="inline">
+                <label>Firm Name:</label>
+                <input type="text" name="p9_firm_name" style="flex:1;">
+            </div>
             <div class="inline">
                 <label>Type:</label>
                 <input type="text" name="p9_type" value="PI Lien">
@@ -1195,19 +1233,20 @@
 
         <h3 class="section-title">Surgical Information</h3>
         <div class="row r-2">
-            <div class="inline"><label>Dx:</label><input type="text" name="p9_dx"></div>
-            <div class="inline"><label>CPT codes:</label><input type="text" name="p9_cpt"></div>
+            <div class="grp"><label>Diagnosis Codes (one per line)</label><textarea name="p9_dx" rows="3" style="min-height:3.5rem;"></textarea></div>
+            <div class="grp"><label>CPT Codes (one per line)</label><textarea name="p9_cpt" rows="3" style="min-height:3.5rem;"></textarea></div>
         </div>
         <div class="row r-2">
             <div class="inline"><label>Surgery Scheduled Date:</label><input type="date" name="p9_surg_date"></div>
-            <div class="inline"><label>Surgeon:</label><input type="text" data-shared="surgeon" name="p9_surgeon_ref"></div>
+            <div class="inline"><label>Surgeon:</label><input type="text" data-shared="surgeon"></div>
         </div>
 
         <h3 class="section-title">Anesthesiologist, Tech, Nurses</h3>
-        <div class="row r-2" style="gap:0.4rem;">
+        <div class="row r-auto" style="gap:0.4rem;">
             <div class="inline"><input type="text" name="p9_md_name" style="flex:1;"><span class="nowrap" style="font-weight:600;">, MD</span></div>
             <div class="inline"><input type="text" name="p9_rn1_name" style="flex:1;"><span class="nowrap" style="font-weight:600;">, RN</span></div>
             <div class="inline"><input type="text" name="p9_rn2_name" style="flex:1;"><span class="nowrap" style="font-weight:600;">, RN</span></div>
+            <div class="inline"><input type="text" name="p9_rn3_name" style="flex:1;"><span class="nowrap" style="font-weight:600;">, RN</span></div>
             <div class="inline"><input type="text" name="p9_st_name" style="flex:1;"><span class="nowrap" style="font-weight:600;">, ST</span></div>
         </div>
 
@@ -1241,7 +1280,7 @@
                 <div class="hdr-cell"><label>Date of Procedure:</label><input type="date" data-shared="dop" class="locked" readonly></div>
             </div>
         </div>
-        <div class="page-label">Page 10 of 21</div>
+        <div class="page-label">Page 10 of 20</div>
         <h2 class="page-title">Short History &amp; Physical / Pre-Op &amp; Post-Op Orders / Same Day Operative Report</h2>
 
         <h3 class="section-title">Patient Complaint</h3>
@@ -1322,7 +1361,7 @@
                 <div class="hdr-cell"><label>Date of Procedure:</label><input type="date" data-shared="dop" class="locked" readonly></div>
             </div>
         </div>
-        <div class="page-label">Page 11 of 21</div>
+        <div class="page-label">Page 11 of 20</div>
         <h2 class="page-title">Safe Surgical Checklist</h2>
 
         <div class="row r-3">
@@ -1460,17 +1499,16 @@
                 <div class="hdr-cell"><label>Date of Procedure:</label><input type="date" data-shared="dop" class="locked" readonly></div>
             </div>
         </div>
-        <div class="page-label">Page 12 of 21</div>
+        <div class="page-label">Page 12 of 20</div>
         <h2 class="page-title">Pain Management Pre-Operative Procedure Record</h2>
 
-        <div class="row r-2">
-            <div class="inline"><label>Pre-Procedure:</label><input type="text" class="line-input" name="p12_preproc"></div>
-            <div class="inline"><label>Admit Time:</label><input type="text" class="line-input" name="p12_admit_time"></div>
-        </div>
         <div class="row r-3">
+            <div class="inline"><label>Admit Time:</label><input type="text" class="line-input" name="p12_admit_time"></div>
             <div class="inline"><label>Height:</label><input type="text" class="line-input" name="p12_height"></div>
             <div class="inline"><label>Weight:</label><input type="text" class="line-input" name="p12_weight"></div>
-            <div class="inline"><label>Allergies:</label><input type="text" class="line-input" name="p12_allergies"></div>
+        </div>
+        <div class="row">
+            <div class="inline"><label>Allergies:</label><input type="text" class="line-input" name="p12_allergies" style="flex:1;"></div>
         </div>
 
         <h3 class="section-title">Patient Identification</h3>
@@ -1481,36 +1519,41 @@
         </div>
 
         <h3 class="section-title">Consciousness</h3>
-        <div class="row r-3">
+        <div class="chk-list">
             <label class="chk"><input type="checkbox" name="p12_cons_alert"> Alert / oriented</label>
             <label class="chk"><input type="checkbox" name="p12_cons_confused"> Confused / agitated</label>
-            <div class="inline"><label class="chk"><input type="checkbox" name="p12_cons_other"> Other:</label><input type="text" class="line-input" name="p12_cons_other_text" style="flex:1;"></div>
+            <span class="inline" style="margin:0;"><label class="chk"><input type="checkbox" name="p12_cons_other"> Other:</label><input type="text" class="line-input" name="p12_cons_other_text" style="min-width:8rem;"></span>
         </div>
 
-        <h3 class="section-title">Color</h3>
-        <div class="chk-grid">
-            <label class="chk"><input type="checkbox" name="p12_color_normal"> Normal</label>
-            <label class="chk"><input type="checkbox" name="p12_color_pale"> Pale</label>
-            <label class="chk"><input type="checkbox" name="p12_color_dusky"> Dusky</label>
-            <label class="chk"><input type="checkbox" name="p12_color_blotchy"> Blotchy</label>
-            <label class="chk"><input type="checkbox" name="p12_color_jaundiced"> Jaundiced</label>
-            <div class="inline"><label class="chk"><input type="checkbox" name="p12_color_other"> Other:</label><input type="text" class="line-input" name="p12_color_other_text" style="flex:1;"></div>
+        <div class="row r-2">
+            <div>
+                <h3 class="section-title">Color</h3>
+                <div class="chk-grid" style="grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));">
+                    <label class="chk"><input type="checkbox" name="p12_color_normal"> Normal</label>
+                    <label class="chk"><input type="checkbox" name="p12_color_pale"> Pale</label>
+                    <label class="chk"><input type="checkbox" name="p12_color_dusky"> Dusky</label>
+                    <label class="chk"><input type="checkbox" name="p12_color_blotchy"> Blotchy</label>
+                    <label class="chk"><input type="checkbox" name="p12_color_jaundiced"> Jaundiced</label>
+                    <span class="inline" style="margin:0;"><label class="chk"><input type="checkbox" name="p12_color_other"> Other:</label><input type="text" class="line-input" name="p12_color_other_text" style="min-width:5rem;"></span>
+                </div>
+            </div>
+            <div>
+                <h3 class="section-title">Respiration</h3>
+                <div class="chk-grid" style="grid-template-columns: 1fr;">
+                    <label class="chk"><input type="checkbox" name="p12_resp_deep"> Able to deep breath / cough freely</label>
+                    <label class="chk"><input type="checkbox" name="p12_resp_shallow"> Shallow / limited breathing</label>
+                    <label class="chk"><input type="checkbox" name="p12_resp_dyspnea"> Dyspnea</label>
+                </div>
+            </div>
         </div>
 
         <div class="row r-2 mt-sm">
             <div class="inline"><label>Pre-Operative Pain Level (0–10):</label><input type="number" class="line-input" name="p12_pain" min="0" max="10" style="max-width:5rem;"></div>
         </div>
 
-        <h3 class="section-title">Respiration</h3>
-        <div class="chk-list">
-            <label class="chk"><input type="checkbox" name="p12_resp_deep"> Able to deep breath / cough freely</label>
-            <label class="chk"><input type="checkbox" name="p12_resp_shallow"> Shallow / limited breathing</label>
-            <label class="chk"><input type="checkbox" name="p12_resp_dyspnea"> Dyspnea</label>
-        </div>
-
         <div class="row r-2 mt-sm">
-            <div class="inline"><label>Consent and site confirmed with patient:</label><input type="text" class="line-input" name="p12_consent_site" style="flex:1;"></div>
-            <div class="inline"><label>Patient verbalized understanding:</label><input type="text" class="line-input" name="p12_verbalized" style="flex:1;"></div>
+            <label class="chk"><input type="checkbox" name="p12_consent_site"> Consent and site confirmed with patient</label>
+            <label class="chk"><input type="checkbox" name="p12_verbalized"> Patient verbalized understanding</label>
         </div>
 
         <h3 class="section-title">Physical Limitations</h3>
@@ -1583,17 +1626,6 @@
             </div>
         </div>
 
-        <h3 class="section-title">Intravenous Line</h3>
-        <div class="row r-2">
-            <div class="inline"><label>By:</label><input type="text" class="line-input" name="p12_iv_by" style="flex:1;"></div>
-            <div class="inline"><label>Solution:</label><input type="text" class="line-input" name="p12_iv_solution" style="flex:1;"></div>
-        </div>
-        <div class="row r-3">
-            <div class="inline"><label>Amt:</label><input type="text" class="line-input" name="p12_iv_amt"></div>
-            <div class="inline"><label>Catheter type/size:</label><input type="text" class="line-input" name="p12_iv_cath"></div>
-            <div class="inline"><label>Site:</label><input type="text" class="line-input" name="p12_iv_site"></div>
-        </div>
-
         <h3 class="section-title">Pre-Op Removal Verification</h3>
         <div class="row r-3">
             <div class="inline">
@@ -1614,6 +1646,17 @@
                 <label class="chk"><input type="checkbox" name="p12_jewelry_n"> No</label>
                 <label class="chk"><input type="checkbox" name="p12_jewelry_na"> N/A</label>
             </div>
+        </div>
+
+        <h3 class="section-title">Intravenous Line</h3>
+        <div class="row r-2">
+            <div class="inline"><label>By:</label><input type="text" class="line-input" name="p12_iv_by" style="flex:1;"></div>
+            <div class="inline"><label>Solution:</label><input type="text" class="line-input" name="p12_iv_solution" style="flex:1;"></div>
+        </div>
+        <div class="row r-3">
+            <div class="inline"><label>Amt:</label><input type="text" class="line-input" name="p12_iv_amt"></div>
+            <div class="inline"><label>Catheter type/size:</label><input type="text" class="line-input" name="p12_iv_cath"></div>
+            <div class="inline"><label>Site:</label><input type="text" class="line-input" name="p12_iv_site"></div>
         </div>
 
         <div class="inline mt-sm">
@@ -1657,7 +1700,7 @@
                 <div class="hdr-cell"><label>Date of Procedure:</label><input type="date" data-shared="dop" class="locked" readonly></div>
             </div>
         </div>
-        <div class="page-label">Page 13 of 21</div>
+        <div class="page-label">Page 13 of 20</div>
         <h2 class="page-title">Intra-Operative Procedure Record</h2>
 
         <div class="grp">
@@ -1713,16 +1756,22 @@
             <div class="inline"><label class="chk"><input type="checkbox" name="p13_pillow_other"> Other:</label><input type="text" class="line-input" name="p13_pillow_other_text" style="flex:1;"></div>
         </div>
 
-        <h3 class="section-title">Medications</h3>
-        <div class="chk-grid">
-            <label class="chk"><input type="checkbox" name="p13_med_celestone"> Celestone</label>
-            <label class="chk"><input type="checkbox" name="p13_med_omnipaque"> Omnipaque</label>
-            <label class="chk"><input type="checkbox" name="p13_med_lido"> Lidocaine 1%</label>
+        <h3 class="section-title">Medications (enter dose for each)</h3>
+        <div class="row r-2">
+            <div class="inline"><label class="chk"><input type="checkbox" name="p13_med_celestone_chk"> Celestone:</label><input type="text" class="line-input" name="p13_med_celestone" style="flex:1;" placeholder="dose"></div>
+            <div class="inline"><label class="chk"><input type="checkbox" name="p13_med_omnipaque_chk"> Omnipaque:</label><input type="text" class="line-input" name="p13_med_omnipaque" style="flex:1;" placeholder="dose"></div>
+        </div>
+        <div class="row r-2">
+            <div class="inline"><label class="chk"><input type="checkbox" name="p13_med_lido_chk"> Lidocaine 1%:</label><input type="text" class="line-input" name="p13_med_lido" style="flex:1;" placeholder="dose"></div>
+            <div class="inline"><label class="chk"><input type="checkbox" name="p13_med_marcaine_chk"> Marcaine 0.25%:</label><input type="text" class="line-input" name="p13_med_marcaine" style="flex:1;" placeholder="dose"></div>
+        </div>
+        <div class="row r-2">
+            <div class="inline"><label class="chk"><input type="checkbox" name="p13_med_kenelog_chk"> Kenelog:</label><input type="text" class="line-input" name="p13_med_kenelog" style="flex:1;" placeholder="dose"></div>
+            <div class="inline"><label class="chk"><input type="checkbox" name="p13_med_dex_chk"> Dexamethasone:</label><input type="text" class="line-input" name="p13_med_dex" style="flex:1;" placeholder="dose"></div>
+        </div>
+        <div class="row r-2">
+            <div class="inline"><label class="chk"><input type="checkbox" name="p13_med_other_chk"> Other:</label><input type="text" class="line-input" name="p13_med_other" style="flex:1;" placeholder="name + dose"></div>
             <div class="inline"><label>Needle:</label><input type="text" class="line-input" name="p13_needle" style="flex:1;"></div>
-            <label class="chk"><input type="checkbox" name="p13_med_marcaine"> Marcaine 0.25%</label>
-            <label class="chk"><input type="checkbox" name="p13_med_kenelog"> Kenelog</label>
-            <div class="inline"><label class="chk"><input type="checkbox" name="p13_med_dex"> Dexamethasone:</label><input type="text" class="line-input" name="p13_med_dex_text" style="flex:1;"></div>
-            <div class="inline"><label class="chk"><input type="checkbox" name="p13_med_other"> Other:</label><input type="text" class="line-input" name="p13_med_other_text" style="flex:1;"></div>
         </div>
         <div class="inline">
             <label>PRP:</label>
@@ -1748,10 +1797,15 @@
             <label class="chk"><input type="checkbox" name="p13_tol_well"> Well</label>
             <label class="chk"><input type="checkbox" name="p13_tol_fair"> Fair</label>
             <label class="chk"><input type="checkbox" name="p13_tol_poor"> Poor</label>
-            <label>Comment:</label>
-            <input type="text" class="line-input" name="p13_tol_comment" style="flex:1;">
             <label>Pain Level:</label>
-            <input type="number" class="line-input" name="p13_pain_level" min="0" max="10" style="max-width:4rem;">
+            <select name="p13_pain_level" style="max-width:6rem;">
+                <option value=""></option>
+                <option>0/10</option><option>1/10</option><option>2/10</option><option>3/10</option><option>4/10</option><option>5/10</option><option>6/10</option><option>7/10</option><option>8/10</option><option>9/10</option><option>10/10</option>
+            </select>
+        </div>
+        <div class="inline">
+            <label>Comment:</label>
+            <input type="text" name="p13_tol_comment" style="flex:1;">
         </div>
 
         <div class="inline mt-sm">
@@ -1813,7 +1867,7 @@
                 <div class="hdr-cell"><label>Date of Procedure:</label><input type="date" data-shared="dop" class="locked" readonly></div>
             </div>
         </div>
-        <div class="page-label">Page 14 of 21</div>
+        <div class="page-label">Page 14 of 20</div>
         <h2 class="page-title">Recovery Room Record</h2>
 
         <div class="row r-2">
@@ -2059,7 +2113,7 @@
                 <div class="hdr-cell"><label>Date of Procedure:</label><input type="date" data-shared="dop" class="locked" readonly></div>
             </div>
         </div>
-        <div class="page-label">Page 15 of 21</div>
+        <div class="page-label">Page 15 of 20</div>
         <h2 class="page-title">Pre-Anesthesia Evaluation</h2>
 
         <p class="small muted mb-sm">The following may be completed by preoperative nursing personnel:</p>
@@ -2136,19 +2190,19 @@
         </div>
 
         <h3 class="section-title">Physical Exam</h3>
-        <label class="chk"><input type="checkbox" name="p15_healthy"> Healthy Patient</label>
-        <div class="row r-2">
-            <div class="inline"><label>Dental Assessment:</label><input type="text" class="line-input" name="p15_dental"></div>
-            <div class="inline">
-                <label>Airway:</label>
-                <label class="chk"><input type="checkbox" name="p15_airway_normal"> Normal airway</label>
-                <input type="text" class="line-input" name="p15_airway_text" placeholder="Abnormal findings">
-            </div>
+        <div><label class="chk"><input type="checkbox" name="p15_healthy"> Healthy Patient</label></div>
+        <div class="inline mt-sm" style="gap:0.6rem;">
+            <label class="chk"><input type="checkbox" name="p15_airway_normal"> Normal airway</label>
+            <label style="font-weight:600;font-size:0.82em;">Abnormal findings:</label>
+            <input type="text" class="line-input" name="p15_airway_text" style="flex:1;">
         </div>
-        <div class="row r-3">
+        <div class="row r-2 mt-sm">
+            <div class="inline"><label>Dental Assessment:</label><input type="text" class="line-input" name="p15_dental"></div>
+            <div class="inline"><label>Other:</label><input type="text" class="line-input" name="p15_other_exam"></div>
+        </div>
+        <div class="row r-2">
             <div class="inline"><label>Cardiac:</label><input type="text" class="line-input" name="p15_cardiac"></div>
             <div class="inline"><label>Lungs:</label><input type="text" class="line-input" name="p15_lungs"></div>
-            <div class="inline"><label>Other:</label><input type="text" class="line-input" name="p15_other_exam"></div>
         </div>
 
         <h3 class="section-title">ASA Status</h3>
@@ -2233,7 +2287,7 @@
                 <div class="hdr-cell"><label>Date of Procedure:</label><input type="date" data-shared="dop" class="locked" readonly></div>
             </div>
         </div>
-        <div class="page-label">Page 16 of 21</div>
+        <div class="page-label">Page 16 of 20</div>
         <h2 class="page-title">Anesthesia Record</h2>
 
         <div class="row r-3">
@@ -2481,10 +2535,11 @@
                 <div class="hdr-cell"><label>Date of Procedure:</label><input type="date" data-shared="dop" class="locked" readonly></div>
             </div>
         </div>
-        <div class="page-label">Page 17 of 21</div>
+        <div class="page-label">Page 17 of 20</div>
         <h2 class="page-title">Post-Anesthesia Order Sheet</h2>
 
         <h3 class="section-title">Routine PACU Orders</h3>
+        <p class="small mb-sm"><em>Check all that apply. Blank fields are acceptable.</em></p>
         <div style="display:flex; flex-direction:column; gap:0.25rem;">
             <label class="chk"><input type="checkbox" name="p17_vitals"> Vital signs per PACU Routine</label>
             <label class="chk"><input type="checkbox" name="p17_monitors"> Routine PACU Monitors: BP, Pulse Oximeter, ECG, Temperature</label>
@@ -2511,58 +2566,110 @@
         </div>
 
         <h3 class="section-title">Medication for Pain Control</h3>
-        <p class="small mb-sm">Administration of pain control medication must follow pain scale per anesthesiologist's orders. Pain scale must be 1–10 with no duplication of numbers in the range for each drug.</p>
-        <table>
-            <thead><tr><th>Medication</th><th>Dose Range / Schedule</th><th>Pain Scale Range</th></tr></thead>
-            <tbody>
-                <tr>
-                    <td><label class="chk"><input type="checkbox" name="p17_demerol"> Demerol (Meperidine) 12.5 mg IVP</label></td>
-                    <td>may repeat q <input type="text" class="line-input" name="p17_demerol_q" style="max-width:3rem;"> min x <input type="text" class="line-input" name="p17_demerol_x" style="max-width:3rem;"> PRN for a Total of <input type="text" class="line-input" name="p17_demerol_total" style="max-width:3rem;"></td>
-                    <td><input type="text" class="line-input" name="p17_demerol_from" style="max-width:3rem;"> – <input type="text" class="line-input" name="p17_demerol_to" style="max-width:3rem;"> PRN</td>
-                </tr>
-                <tr>
-                    <td><label class="chk"><input type="checkbox" name="p17_dilaudid"> Dilaudid 0.2 mg IVP</label></td>
-                    <td>may repeat q 10 min for a Total of <input type="text" class="line-input" name="p17_dilaudid_total" style="max-width:3rem;"></td>
-                    <td><input type="text" class="line-input" name="p17_dilaudid_from" style="max-width:3rem;"> – <input type="text" class="line-input" name="p17_dilaudid_to" style="max-width:3rem;"> PRN</td>
-                </tr>
-                <tr>
-                    <td><label class="chk"><input type="checkbox" name="p17_toradol"> Toradol (Ketorolac)</label></td>
-                    <td>
-                        <label class="chk"><input type="checkbox" name="p17_toradol_30"> 30 mg</label>
-                        <label class="chk"><input type="checkbox" name="p17_toradol_60"> 60 mg</label>
-                        IM PRN x 1 <input type="text" class="line-input" name="p17_toradol_im" style="max-width:3rem;">
-                        or IV PRN x 1 <input type="text" class="line-input" name="p17_toradol_iv" style="max-width:3rem;">
-                    </td>
-                    <td><input type="text" class="line-input" name="p17_toradol_from" style="max-width:3rem;"> – <input type="text" class="line-input" name="p17_toradol_to" style="max-width:3rem;"> PRN</td>
-                </tr>
-                <tr>
-                    <td><label class="chk"><input type="checkbox" name="p17_fentanyl"> Fentanyl 25 mcg</label></td>
-                    <td>may repeat q 15 min for a Total of <input type="text" class="line-input" name="p17_fentanyl_total" style="max-width:3rem;"></td>
-                    <td><input type="text" class="line-input" name="p17_fentanyl_from" style="max-width:3rem;"> – <input type="text" class="line-input" name="p17_fentanyl_to" style="max-width:3rem;"> PRN</td>
-                </tr>
-            </tbody>
-        </table>
-        <div class="grp"><label>Other Pain Control</label><input type="text" class="line-input" name="p17_pain_other_1"></div>
-        <div class="grp"><input type="text" class="line-input" name="p17_pain_other_2"></div>
-
-        <h3 class="section-title">Medication for Nausea / Vomiting</h3>
-        <div style="display:flex; flex-direction:column; gap:0.3rem;">
-            <div class="inline">
-                <label class="chk"><input type="checkbox" name="p17_compazine"> Compazine</label>
-                <input type="text" class="line-input" name="p17_compazine_mg" style="max-width:4rem;"> mg IV push PRN x
-                <input type="text" class="line-input" name="p17_compazine_x" style="max-width:3rem;">
+        <p class="small mb-sm">Select medication(s) ordered; enter dose details. Pain scale 1–10, no duplication across drugs. <em>(All optional — leave blank if not ordered.)</em></p>
+        <div class="row r-2">
+            <div class="grp">
+                <label>Pain Med 1</label>
+                <select name="p17_pain_med_1">
+                    <option value=""></option>
+                    <option>Demerol (Meperidine) 12.5 mg IVP</option>
+                    <option>Dilaudid 0.2 mg IVP</option>
+                    <option>Toradol (Ketorolac) 30 mg IM</option>
+                    <option>Toradol (Ketorolac) 60 mg IM</option>
+                    <option>Toradol (Ketorolac) 30 mg IV</option>
+                    <option>Toradol (Ketorolac) 60 mg IV</option>
+                    <option>Fentanyl 25 mcg</option>
+                    <option>Other</option>
+                </select>
             </div>
             <div class="inline">
-                <label class="chk"><input type="checkbox" name="p17_zofran"> Zofran (Ondansetron)</label>
-                <input type="text" class="line-input" name="p17_zofran_mg" style="max-width:4rem;"> mg IV x 1 prior to discharge
-            </div>
-            <div class="inline">
-                <label class="chk"><input type="checkbox" name="p17_droperidol"> Droperidol (Inapsine) 1.25 mg IVP PRN x</label>
-                <input type="text" class="line-input" name="p17_droperidol_x" style="max-width:3rem;">
+                <label>Dose schedule / total:</label>
+                <input type="text" name="p17_pain_med_1_schedule" style="flex:1;" placeholder="e.g. q10min x 3 PRN, total 60mg">
             </div>
         </div>
-        <div class="grp mt-sm"><label>Other Nausea/Vomiting Med</label><input type="text" class="line-input" name="p17_nv_other_1"></div>
-        <div class="grp"><input type="text" class="line-input" name="p17_nv_other_2"></div>
+        <div class="row r-2">
+            <div class="grp">
+                <label>Pain Med 2</label>
+                <select name="p17_pain_med_2">
+                    <option value=""></option>
+                    <option>Demerol (Meperidine) 12.5 mg IVP</option>
+                    <option>Dilaudid 0.2 mg IVP</option>
+                    <option>Toradol (Ketorolac) 30 mg IM</option>
+                    <option>Toradol (Ketorolac) 60 mg IM</option>
+                    <option>Toradol (Ketorolac) 30 mg IV</option>
+                    <option>Toradol (Ketorolac) 60 mg IV</option>
+                    <option>Fentanyl 25 mcg</option>
+                    <option>Other</option>
+                </select>
+            </div>
+            <div class="inline">
+                <label>Dose schedule / total:</label>
+                <input type="text" name="p17_pain_med_2_schedule" style="flex:1;">
+            </div>
+        </div>
+        <div class="row r-2">
+            <div class="grp">
+                <label>Pain Med 3</label>
+                <select name="p17_pain_med_3">
+                    <option value=""></option>
+                    <option>Demerol (Meperidine) 12.5 mg IVP</option>
+                    <option>Dilaudid 0.2 mg IVP</option>
+                    <option>Toradol (Ketorolac) 30 mg IM</option>
+                    <option>Toradol (Ketorolac) 60 mg IM</option>
+                    <option>Toradol (Ketorolac) 30 mg IV</option>
+                    <option>Toradol (Ketorolac) 60 mg IV</option>
+                    <option>Fentanyl 25 mcg</option>
+                    <option>Other</option>
+                </select>
+            </div>
+            <div class="inline">
+                <label>Dose schedule / total:</label>
+                <input type="text" name="p17_pain_med_3_schedule" style="flex:1;">
+            </div>
+        </div>
+        <div class="inline mt-sm">
+            <label>Other Pain Control:</label>
+            <input type="text" name="p17_pain_other" style="flex:1;">
+        </div>
+
+        <h3 class="section-title">Medication for Nausea / Vomiting</h3>
+        <p class="small mb-sm"><em>(All optional — leave blank if not ordered.)</em></p>
+        <div class="row r-2">
+            <div class="grp">
+                <label>Nausea Med 1</label>
+                <select name="p17_nv_med_1">
+                    <option value=""></option>
+                    <option>Compazine IV push PRN</option>
+                    <option>Zofran (Ondansetron) IV x 1 prior to discharge</option>
+                    <option>Droperidol (Inapsine) 1.25 mg IVP PRN</option>
+                    <option>Other</option>
+                </select>
+            </div>
+            <div class="inline">
+                <label>Dose / schedule:</label>
+                <input type="text" name="p17_nv_med_1_dose" style="flex:1;" placeholder="e.g. 5 mg x 2 PRN">
+            </div>
+        </div>
+        <div class="row r-2">
+            <div class="grp">
+                <label>Nausea Med 2</label>
+                <select name="p17_nv_med_2">
+                    <option value=""></option>
+                    <option>Compazine IV push PRN</option>
+                    <option>Zofran (Ondansetron) IV x 1 prior to discharge</option>
+                    <option>Droperidol (Inapsine) 1.25 mg IVP PRN</option>
+                    <option>Other</option>
+                </select>
+            </div>
+            <div class="inline">
+                <label>Dose / schedule:</label>
+                <input type="text" name="p17_nv_med_2_dose" style="flex:1;">
+            </div>
+        </div>
+        <div class="inline mt-sm">
+            <label>Other Nausea/Vomiting Med:</label>
+            <input type="text" name="p17_nv_other" style="flex:1;">
+        </div>
 
         <h3 class="section-title">Additional Orders</h3>
         <div class="grp"><input type="text" class="line-input" name="p17_additional"></div>
@@ -2601,7 +2708,7 @@
                 <div class="hdr-cell"><label>Date of Procedure:</label><input type="date" data-shared="dop" class="locked" readonly></div>
             </div>
         </div>
-        <div class="page-label">Page 18 of 21</div>
+        <div class="page-label">Page 18 of 20</div>
         <h2 class="page-title">Operative Case Summary</h2>
 
         <div class="row r-2">
@@ -2618,22 +2725,30 @@
         </div>
 
         <h3 class="section-title">Pre-Procedure Verification</h3>
-        <div class="chk-grid">
-            <label class="chk"><input type="checkbox" name="p18_allergies"> Allergies</label>
-            <label class="chk"><input type="checkbox" name="p18_pregnancy"> Pregnancy Test</label>
-            <label class="chk"><input type="checkbox" name="p18_antibiotics"> Antibiotics Administered</label>
+        <div class="row r-2">
+            <div class="inline"><label>Allergies:</label><input type="text" name="p18_allergies" style="flex:1;" placeholder="list any allergies, or 'NKDA'"></div>
+            <div class="inline"><label>Antibiotics Administered:</label><input type="text" name="p18_antibiotics" style="flex:1;" placeholder="drug, dose, time"></div>
+        </div>
+        <div class="row r-2 mt-sm">
+            <div class="inline">
+                <label>Pregnancy Test:</label>
+                <select name="p18_pregnancy" style="max-width:8rem;">
+                    <option value=""></option>
+                    <option>Negative</option>
+                    <option>Positive</option>
+                    <option>N/A</option>
+                </select>
+            </div>
             <label class="chk"><input type="checkbox" name="p18_consent_hp"> Consent and H&amp;P signed</label>
         </div>
 
-        <h3 class="section-title">Procedure</h3>
-        <div class="grp"><input type="text" class="line-input" name="p18_proc_1"></div>
-        <div class="grp"><input type="text" class="line-input" name="p18_proc_2"></div>
-        <div class="grp"><input type="text" class="line-input" name="p18_proc_3"></div>
+        <h3 class="section-title">Procedure (verbal description) — separate from header auto-fill</h3>
+        <div class="grp"><label>Procedure description (verbal)</label><textarea name="p18_proc_desc" rows="2" style="min-height:2.6rem;"></textarea></div>
+        <div class="grp mt-sm"><label>CPT Codes (one per line)</label><textarea name="p18_proc_cpt" rows="2" style="min-height:2.6rem;"></textarea></div>
 
-        <h3 class="section-title">Diagnosis</h3>
-        <div class="grp"><input type="text" class="line-input" name="p18_dx_1"></div>
-        <div class="grp"><input type="text" class="line-input" name="p18_dx_2"></div>
-        <div class="grp"><input type="text" class="line-input" name="p18_dx_3"></div>
+        <h3 class="section-title">Diagnosis (verbal description)</h3>
+        <div class="grp"><label>Diagnosis description (verbal)</label><textarea name="p18_dx_desc" rows="2" style="min-height:2.6rem;"></textarea></div>
+        <div class="grp mt-sm"><label>Diagnosis Codes (ICD, one per line)</label><textarea name="p18_dx_code" rows="2" style="min-height:2.6rem;"></textarea></div>
 
         <div class="row r-2 mt-md">
             <div class="inline"><label>Surgeon:</label><input type="text" data-shared="surgeon" class="locked" readonly></div>
@@ -2651,9 +2766,10 @@
     </section>
 
     <!-- =================================================
-         PAGE 19 — PATIENT RIGHTS (verbatim from source)
+         PAGE 19 — PATIENT RIGHTS + RESPONSIBILITIES + CENTER POLICIES
+         (combined; super-large body; single signature for Rights+Resp)
          ================================================= -->
-    <section class="page" id="page-19">
+    <section class="page rights-page" id="page-19">
         <div class="page-header">
             <div class="hdr-row two-col">
                 <div class="hdr-cell"><label>Patient Name:</label><input type="text" data-shared="patient_name" class="locked" readonly></div>
@@ -2665,36 +2781,53 @@
                 <div class="hdr-cell"><label>Date of Procedure:</label><input type="date" data-shared="dop" class="locked" readonly></div>
             </div>
         </div>
-        <div class="page-label">Page 19 of 21</div>
-        <h2 class="page-title">Patient Rights</h2>
+        <div class="page-label">Page 19 of 20</div>
+        <h2 class="page-title">Patient Rights &amp; Responsibilities</h2>
         <p class="page-sub">Culver City Surgical Specialists</p>
 
-        <p class="small mb-sm">Our patients have the right to:</p>
-        <ol class="numbered">
+        <h3 class="section-title">Patient Rights</h3>
+        <p class="rights-body mb-sm">Our patients have the right to:</p>
+        <ol class="numbered rights-body">
             <li>Exercise these rights without regard to sex or cultural, economic, educational or religious background or the source of payment for his/her care.</li>
             <li>Receive information from his/her physician about his/her illness, course of treatment and prospects for recovery in terms that he/she can understand.</li>
-            <li>Receive as much information about any proposed treatment or procedure as he/she may need, in order to give informed consent or to refuse this course of treatment. Except in emergencies, this information shall include a description of the procedure or treatment, the medically significant risks involved in this treatment, alternate course of treatment or non-treatment and the risks involved in each, and to know the name of the person who will carry out the procedure or treatment.</li>
+            <li>Receive as much information about any proposed treatment or procedure as he/she may need, in order to give informed consent or to refuse this course of treatment.</li>
             <li>Participate actively in decisions regarding his/her medical care. To the extent permitted by law, this includes the right to refuse treatment.</li>
-            <li>Full consideration of privacy concerning his/her medical care program; Case discussion, consultation, examination and treatment are confidential and shall be conducted discreetly. The patient has the right to be advised as to the reason for the presence of any individual.</li>
-            <li>Confidential treatment of all communications and records pertaining to his/her care and stay in the center. His/her written permission shall be obtained before his/her medical records can be made available to anyone not directly concerned with his/her care.</li>
+            <li>Full consideration of privacy concerning his/her medical care program.</li>
+            <li>Confidential treatment of all communications and records pertaining to his/her care and stay in the center.</li>
             <li>Reasonable responses to any reasonable request he/she may make for service.</li>
-            <li>Leave the surgery center even against the advice of his/her physician; Reasonable continuity of care and to know in advance the time and location of appointment, as well as the physician providing the care.</li>
-            <li>Be advised if the surgery center or personal physician proposes to engage in or perform human experimentation affecting his/her care or treatment. The patient has the right to refuse to participate in such research projects without compromising access to care.</li>
-            <li>Be informed by his/her physician, or a delegate of his/her physician, of the continuing health care requirements following his/her discharge from the surgery center.</li>
+            <li>Leave the surgery center even against the advice of his/her physician.</li>
+            <li>Be advised if the surgery center proposes to engage in human experimentation; patient has the right to refuse without compromising care.</li>
+            <li>Be informed of continuing health care requirements following discharge.</li>
             <li>Receive information regarding fees and payment schedule.</li>
-            <li>Examine and receive an explanation of his/her bill regardless of source of payment.</li>
-            <li>Know which surgery center rules and policies apply to his/her conduct while a patient.</li>
-            <li>Have all patient rights apply to the person who may have legal responsibility to make decisions regarding medical care on behalf of the patient.</li>
-            <li>Have the right to refuse care, treatment, and services in accordance with law and regulation.</li>
-            <li>Have the right to be informed, and when appropriate their families, about the outcomes of care, treatment, and services, including unanticipated outcomes.</li>
-            <li>Have the right to be free from mental, physical, sexual, and verbal abuse, neglect and exploitation.</li>
-            <li>All personnel shall observe these patient rights.</li>
+            <li>Examine and receive an explanation of his/her bill.</li>
+            <li>Know which surgery center rules and policies apply to his/her conduct.</li>
+            <li>Have all patient rights apply to a legal representative making decisions on the patient's behalf.</li>
+            <li>Refuse care, treatment, and services in accordance with law and regulation.</li>
+            <li>Be informed about outcomes of care, including unanticipated outcomes.</li>
+            <li>Be free from mental, physical, sexual, and verbal abuse, neglect, and exploitation.</li>
+            <li>Have all personnel observe these patient rights.</li>
         </ol>
 
-        <p class="small mt-md">Our center is dedicated to the provision of quality care and your opinion of the care provided is important to us. If you feel you have been treated unfairly, without respect, or treated inappropriately, please contact the administrative office at Phone # <strong>310-837-3834</strong> or/and the office of the Joint Commission Department of Quality Monitoring regarding your experience with our center at <strong>1-800-994-6610</strong>.</p>
+        <h3 class="section-title">Patient Responsibilities</h3>
+        <p class="rights-body mb-sm">The patient is responsible to:</p>
+        <ol class="numbered rights-body">
+            <li>Provide accurate and complete information about present complaints, past medical history, medications (including OTC and dietary supplements), allergies/sensitivities and other matters relating to health.</li>
+            <li>Inform the center about any living will, medical power of attorney or other directive.</li>
+            <li>Make it known whether he/she clearly comprehends the course of treatment and what is expected of him/her.</li>
+            <li>Follow the treatment plan established by his/her physician, including instructions of nurses and other health professionals.</li>
+            <li>Be responsible for outcomes if treatment is refused or physician's orders aren't followed.</li>
+            <li>Accept financial obligations.</li>
+            <li>Have a responsible adult transport him/her home and remain for 24 hours if required by provider.</li>
+            <li>Be respectful and considerate of all rights of other patients and facility personnel.</li>
+        </ol>
 
-        <h3 class="section-title">Acknowledgement</h3>
-        <p class="small mb-sm">I have read and understand the Patient Rights as described above.</p>
+        <h3 class="section-title">Ownership, Compliments &amp; Complaints, Advance Directive</h3>
+        <p class="small mb-sm"><strong>Ownership:</strong> Dr. Paul Brody has an ownership interest in this center. Dr. Paul Brody serves as Medical Director — contact #310-837-3834.</p>
+        <p class="small mb-sm"><strong>Compliments / Complaints:</strong> If you feel you have been treated unfairly, contact the administrative office at 310-837-3834. They will direct your compliment-complaint to the appropriate individual/committee for resolution within 60 days. You may also notify the Joint Commission Department of Quality Monitoring at 800-994-6610 or jointcommission.org.</p>
+        <p class="small"><strong>Advanced Directive Policy:</strong> The center asks if the patient has an advanced directive during preadmission. If it contains a "DO NOT RESUSCITATE" (DNR) clause, the patient is advised the center does not honor DNRs — they will waive the DNR portion when signing the consent. The center will not perform surgery on patients with advanced directives unless they agree to be resuscitated. If the patient does not waive the DNR, the procedure will be scheduled at the hospital.</p>
+
+        <h3 class="section-title">Acknowledgement — Rights &amp; Responsibilities</h3>
+        <p class="small mb-sm">I have read and understand the Patient Rights, Patient Responsibilities, and Center Policies described above.</p>
         <div class="sig-row three">
             <div class="sig"><input type="text" name="p19_initials"><div class="sig-label">Patient Initials</div></div>
             <div class="sig"><input type="date" name="p19_date"><div class="sig-label">Date</div></div>
@@ -2712,8 +2845,7 @@
     </section>
 
     <!-- =================================================
-         PAGE 20 — RESPONSIBILITIES + OWNERSHIP + COMPLAINTS + ADVANCE DIR.
-         (typos fixed per user approval)
+         PAGE 20 — HIPAA NOTICE OF PRIVACY PRACTICES
          ================================================= -->
     <section class="page" id="page-20">
         <div class="page-header">
@@ -2727,70 +2859,7 @@
                 <div class="hdr-cell"><label>Date of Procedure:</label><input type="date" data-shared="dop" class="locked" readonly></div>
             </div>
         </div>
-        <div class="page-label">Page 20 of 21</div>
-        <h2 class="page-title">Patient Responsibilities &amp; Center Policies</h2>
-
-        <h3 class="section-title">Patient Responsibilities</h3>
-        <p class="small mb-sm">The patient is responsible to:</p>
-        <ol class="numbered">
-            <li>Provide accurate and complete information concerning his/her present complaints, past medical history and any medications, including over-the-counter products and dietary supplements, allergies or sensitivities and other matters relating to his/her health.</li>
-            <li>Inform the center about any living will, medical power of attorney or other directive that could affect the patient's care.</li>
-            <li>Make it known whether he/she clearly comprehends the course of his/her medical treatment and what is expected of him/her.</li>
-            <li>Follow the treatment plan established by his/her physician, including the instructions of nurses and other health professionals, as they carry out the physician's orders.</li>
-            <li>His/her actions should he/she refuse treatment or not follow his/her physician's orders.</li>
-            <li>Accept financial obligations.</li>
-            <li>Have a responsible adult to transport him/her home from the facility and remain with him/her for 24 hours, if required by his/her provider.</li>
-            <li>Be respectful and considerate of all the rights of other patients and facility personnel.</li>
-        </ol>
-
-        <h3 class="section-title">Ownership Information</h3>
-        <p class="small">Dr. Paul Brody has an ownership interest in this center.</p>
-
-        <h3 class="section-title">Compliments and/or Complaints</h3>
-        <p class="small mb-sm">Dr. Paul Brody serves as the Medical Director of the Surgery Center. If you wish to speak with Dr. Brody about the care provided at the Surgery Center, please contact him at <strong>#310-837-3834</strong>.</p>
-        <p class="small">Our center is dedicated to the provision of quality care and your opinion of the care provided is important to us. If you feel you have been treated unfairly, without respect, or treated inappropriately, please contact the administrative office at Phone <strong>310-837-3834</strong>. They will listen to you and direct your compliment-complaint or observation to the appropriate individual and/or committee for resolution within 60 days.</p>
-        <p class="small mt-sm">You can also notify Joint Commission Department of Quality Monitoring regarding your experience with our center at <strong>800-994-6610</strong> or visit <strong>jointcommission.org</strong>.</p>
-
-        <h3 class="section-title">Advanced Directive Policy</h3>
-        <p class="small mb-sm">It is the policy of the center to advise the patient in writing prior to the day of surgery and to ask the patient if they have an advanced directive during the preadmission phone call. If the patient has an advanced directive, we ask if the advance directive contains a "DO NOT RESUSCITATE" (DNR) clause. If the patient indicates they do have a DNR clause they are advised that the center does not honor DNR's.</p>
-        <p class="small mb-sm">The patient is advised that they will waive the DNR portion of their advance directive when they sign the consent/permit prior to the procedure. The center will not perform surgery on patients that have advanced directives, unless they agree to be resuscitated.</p>
-        <p class="small">If the patient does not waive the DNR, the procedure will be scheduled at the hospital.</p>
-
-        <h3 class="section-title">Acknowledgement</h3>
-        <p class="small mb-sm">I have read and understand the Patient Responsibilities and Center Policies described above.</p>
-        <div class="sig-row three">
-            <div class="sig"><input type="text" name="p20_initials"><div class="sig-label">Patient Initials</div></div>
-            <div class="sig"><input type="date" name="p20_date"><div class="sig-label">Date</div></div>
-            <div class="sig"><input type="text" name="p20_witness"><div class="sig-label">Witness Initials</div></div>
-        </div>
-
-        <div class="page-masthead-footer">
-            <img src="assets/logo/culver-city-logo.png" alt="Culver City Surgical Specialists" class="masthead-logo">
-            <div class="masthead-contact">
-                <p><strong>Culver City Surgical Specialists</strong></p>
-                <p>3831 Hughes Ave # 702, Culver City, CA 90232</p>
-                <p>(310) 837-3834</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- =================================================
-         PAGE 21 — NOTICE OF PRIVACY PRACTICES (HIPAA)
-         (typo fixed per user approval)
-         ================================================= -->
-    <section class="page" id="page-21">
-        <div class="page-header">
-            <div class="hdr-row two-col">
-                <div class="hdr-cell"><label>Patient Name:</label><input type="text" data-shared="patient_name" class="locked" readonly></div>
-                <div class="hdr-cell"><label>Date of Birth:</label><input type="date" data-shared="dob" class="locked" readonly></div>
-            </div>
-            <div class="hdr-row">
-                <div class="hdr-cell"><label>Surgeon:</label><input type="text" data-shared="surgeon" class="locked" readonly></div>
-                <div class="hdr-cell"><label>MED #:</label><input type="text" data-shared="med_no" class="locked" readonly></div>
-                <div class="hdr-cell"><label>Date of Procedure:</label><input type="date" data-shared="dop" class="locked" readonly></div>
-            </div>
-        </div>
-        <div class="page-label">Page 21 of 21</div>
+        <div class="page-label">Page 20 of 20</div>
         <h2 class="page-title">Notice of Privacy Practices</h2>
 
         <p class="small mb-md"><strong>THIS NOTICE DESCRIBES HOW MEDICAL INFORMATION ABOUT YOU MAY BE USED AND DISCLOSED AND HOW YOU CAN GET ACCESS TO THIS INFORMATION. PLEASE REVIEW IT CAREFULLY.</strong></p>
