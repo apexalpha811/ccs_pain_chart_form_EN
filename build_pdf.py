@@ -34,7 +34,10 @@ from pypdf.generic import (
     NumberObject,
     TextStringObject,
     IndirectObject,
+    StreamObject,
+    ByteStringObject,
 )
+import zlib
 
 # ---------- Paths ----------
 HERE = Path(__file__).resolve().parent
@@ -59,6 +62,9 @@ EXTRACT_FIELDS_JS = r"""
   // Pixel-coord bounding rect of every fillable element, broken into pages.
   // Pages = elements with .page class. Element coords are relative to the page
   // origin (top-left of the .page div).
+  // page_h = pageEl.scrollHeight (true content height including any overflow
+  // past the visible box) — used to count how many PDF pages this section
+  // will span when Chrome paginates it.
   const pages = Array.from(document.querySelectorAll('.page'));
   const out = [];
   pages.forEach((pageEl, pageIdx) => {
@@ -100,7 +106,13 @@ EXTRACT_FIELDS_JS = r"""
         options: options,
       });
     });
-    out.push({ page: pageIdx + 1, page_w: pageRect.width, page_h: pageRect.height, widgets });
+    out.push({
+      page: pageIdx + 1,
+      page_w: pageRect.width,
+      page_h: pageRect.height,
+      content_h: Math.max(pageEl.scrollHeight, pageRect.height),
+      widgets
+    });
   });
   return out;
 }
@@ -145,85 +157,158 @@ def render_html_and_extract():
 # ============================================================
 # STEP 3: Overlay AcroForm fields on the flat PDF
 # ============================================================
+PAGE_H_CSS = 1056.0  # Letter at 96 dpi
+
+
+def _make_form_xobject(writer, content_bytes, bbox=(0, 0, 10, 10)):
+    """Build a PDF Form XObject (used for checkbox /AP appearance streams).
+    The content_bytes is a raw PDF content stream (operators).
+    Returns an IndirectObject reference.
+    """
+    stream = StreamObject()
+    stream[NameObject("/Type")] = NameObject("/XObject")
+    stream[NameObject("/Subtype")] = NameObject("/Form")
+    stream[NameObject("/FormType")] = NumberObject(1)
+    stream[NameObject("/BBox")] = ArrayObject(
+        [FloatObject(v) for v in bbox]
+    )
+    stream[NameObject("/Resources")] = DictionaryObject({
+        NameObject("/ProcSet"): ArrayObject([NameObject("/PDF"), NameObject("/Text")]),
+    })
+    # Compress the content stream
+    compressed = zlib.compress(content_bytes)
+    stream[NameObject("/Filter")] = NameObject("/FlateDecode")
+    stream[NameObject("/Length")] = NumberObject(len(compressed))
+    stream._data = compressed
+    return writer._add_object(stream)
+
+
 def overlay_form_fields(coords):
-    """Open flat_print.pdf, build AcroForm overlay with /Kids merge for shared names."""
+    """Open flat_print.pdf, build AcroForm overlay with /Kids merge for shared names.
+
+    Fixes:
+      1. Checkbox widgets get proper /AP /N /Off and /AP /N /Yes appearance streams
+         (Adobe-compatible — without these, Adobe shows blank checkboxes).
+      2. HTML page → PDF page mapping accounts for content overflow: a widget at
+         CSS y > 1056px on HTML page N lands on PDF page N+1 (not N).
+    """
     print(f"[2] Reading flat PDF and overlaying AcroForm widgets...")
     reader = PdfReader(str(OUT_FLAT_PDF))
     writer = PdfWriter(clone_from=reader)
 
+    # ---- Build the two checkbox appearance XObjects (shared by all checkboxes) ----
+    # Off state: empty thin-bordered square inside a 10x10 box
+    # On state:  same box + a check mark glyph
+    # Both are scaled by the widget /Rect when displayed (PDF Form XObject works that way).
+    off_stream = (
+        b"q\n"
+        b"0.5 0.5 0.5 RG\n"   # gray stroke
+        b"0.7 w\n"             # line width
+        b"1 1 8 8 re S\n"      # rectangle 1,1 -> 9,9, stroke only
+        b"Q\n"
+    )
+    on_stream = (
+        b"q\n"
+        b"0.5 0.5 0.5 RG\n"
+        b"0.7 w\n"
+        b"1 1 8 8 re S\n"
+        b"0 0 0 RG\n"          # black stroke for the check
+        b"1.6 w\n"
+        b"2.2 5.0 m\n"         # check: start lower-left
+        b"4.2 2.8 l\n"
+        b"8.0 7.5 l\n"
+        b"S\n"
+        b"Q\n"
+    )
+    off_xobj = _make_form_xobject(writer, off_stream, bbox=(0, 0, 10, 10))
+    on_xobj = _make_form_xobject(writer, on_stream, bbox=(0, 0, 10, 10))
+
     # Per-name parent field (so multiple widgets sharing a name become one logical field)
-    # Map: field_name -> IndirectObject of the parent field dict
     parents = {}
 
     def make_parent(name, ftype):
-        """Create (or return existing) parent field dictionary for `name`.
-        ftype: 'Tx' (text), 'Btn' (checkbox/radio/pushbutton), 'Ch' (choice/select),
-               'Sig' (signature).
-        """
         if name in parents:
             return parents[name]
         parent = DictionaryObject()
         parent[NameObject("/T")] = TextStringObject(name)
         parent[NameObject("/FT")] = NameObject("/" + ftype)
         parent[NameObject("/Kids")] = ArrayObject()
-        # signature fields don't need /V; everything else gets an empty default value
         if ftype != "Sig":
-            parent[NameObject("/V")] = TextStringObject("")
-            parent[NameObject("/DV")] = TextStringObject("")
-        # Default appearance for text/choice fields
+            parent[NameObject("/V")] = NameObject("/Off") if ftype == "Btn" else TextStringObject("")
+            parent[NameObject("/DV")] = NameObject("/Off") if ftype == "Btn" else TextStringObject("")
         if ftype in ("Tx", "Ch"):
             parent[NameObject("/DA")] = TextStringObject("/Helv 10 Tf 0 g")
-        # Choice options (for /FT /Ch dropdown)
         if ftype == "Ch":
-            # /Ff bit 18 (value 0x40000) = Combo (dropdown). Set Combo flag.
-            parent[NameObject("/Ff")] = NumberObject(1 << 17)
+            parent[NameObject("/Ff")] = NumberObject(1 << 17)  # Combo flag
         ref = writer._add_object(parent)
         parents[name] = ref
         return ref
 
-    # Map HTML page count → PDF page count.
-    # Chrome may have generated more PDF pages than HTML pages due to overflow.
-    # Best correlation: assume the first N PDF pages correspond to HTML pages
-    # if N == len(coords), else fall back to using coords[i].page directly.
-    if len(reader.pages) < len(coords):
-        print(f"    !! flat PDF has {len(reader.pages)} pages but HTML has "
-              f"{len(coords)} — overflow expected, mapping 1:1 to first PDF pages")
+    # ---- Fix #2: compute PDF page mapping per HTML page (handle overflow) ----
+    # For each HTML page i, count how many PDF pages it occupies based on its
+    # true content height (scrollHeight, includes overflow even if no widgets there).
+    # Chrome paginates at 1056 CSS px boundaries within a .page section that
+    # exceeds 1056 in height; page-break-after forces a new PDF page between sections.
+    hp_pdf_count = []
+    for hp in coords:
+        h = hp.get("content_h", hp.get("page_h", 0.0))
+        n_pdf_pages = max(1, int((h + PAGE_H_CSS - 1) // PAGE_H_CSS))
+        hp_pdf_count.append(n_pdf_pages)
 
-    # For each page in coords, find matching PDF page and overlay widgets.
-    # We use a "running" PDF page index because HTML page N might span multiple PDF pages.
-    pdf_page_idx = 0
+    total_expected = sum(hp_pdf_count)
+    if total_expected != len(reader.pages):
+        # If we still miss, distribute the diff across pages whose content
+        # is closest to a page boundary (just in case page-break behavior
+        # adds extra blank space at the bottom).
+        diff = len(reader.pages) - total_expected
+        print(f"    !! computed {total_expected} PDF pages, actual is "
+              f"{len(reader.pages)} — adjusting by {diff:+d}")
+        if diff > 0:
+            # Add extra pages to the HTML pages with content closest to overflowing
+            # (largest content_h % PAGE_H_CSS first means closest to next break)
+            ranking = sorted(
+                range(len(coords)),
+                key=lambda i: coords[i].get("content_h", 0) % PAGE_H_CSS,
+                reverse=True,
+            )
+            for i in ranking[:diff]:
+                hp_pdf_count[i] += 1
+
+    # Cumulative PDF page index where each HTML page STARTS (0-based)
+    hp_pdf_start = [0]
+    for n in hp_pdf_count[:-1]:
+        hp_pdf_start.append(hp_pdf_start[-1] + n)
+
+    sx = sy = PX_TO_PT
     total_added = 0
+    overflow_widgets_fixed = 0
 
     for hp_idx, html_page in enumerate(coords):
-        pdf_page_idx = min(hp_idx, len(reader.pages) - 1)
-        pdf_page = writer.pages[pdf_page_idx]
-
-        # Chrome prints CSS px at a fixed 96 DPI → PDF points at 72 DPI:
-        # 1 CSS px = 72/96 = 0.75 pt on BOTH axes. We verified viewport is
-        # 816x1056 = exactly letter-sized at 96 dpi, so the constant 0.75
-        # scale is what Chrome's print actually applies.
-        sx = sy = PX_TO_PT
-
-        # Make sure the page has /Annots array
-        if "/Annots" not in pdf_page:
-            pdf_page[NameObject("/Annots")] = ArrayObject()
-        annots = pdf_page["/Annots"]
-        # If it's an indirect ref, resolve
-        if isinstance(annots, IndirectObject):
-            annots = annots.get_object()
-
-        page_ref = pdf_page.indirect_reference
-
         for w in html_page["widgets"]:
-            name = w["name"]
-            wtype = w["type"]
+            # Which physical PDF page within this HTML page does this widget land on?
+            sub_page = int(w["y"] // PAGE_H_CSS)
+            local_css_y = w["y"] - sub_page * PAGE_H_CSS
+            if sub_page > 0:
+                overflow_widgets_fixed += 1
+
+            pdf_page_idx = hp_pdf_start[hp_idx] + sub_page
+            pdf_page_idx = min(pdf_page_idx, len(reader.pages) - 1)
+            pdf_page = writer.pages[pdf_page_idx]
+
+            # Ensure /Annots array exists
+            if "/Annots" not in pdf_page:
+                pdf_page[NameObject("/Annots")] = ArrayObject()
+            annots = pdf_page["/Annots"]
+            if isinstance(annots, IndirectObject):
+                annots = annots.get_object()
+            page_ref = pdf_page.indirect_reference
+
             x_pt = w["x"] * sx
-            # PDF coord origin = bottom-left; CSS = top-left. Flip Y.
-            y_pt = PAGE_H_PT - (w["y"] + w["h"]) * sy
+            y_pt = PAGE_H_PT - (local_css_y + w["h"]) * sy
             ww_pt = w["w"] * sx
             hh_pt = w["h"] * sy
 
-            # Determine field type (PDF FT)
+            wtype = w["type"]
             if wtype == "checkbox":
                 ftype = "Btn"
             elif wtype == "select":
@@ -231,12 +316,12 @@ def overlay_form_fields(coords):
             elif wtype == "signature":
                 ftype = "Sig"
             else:
-                ftype = "Tx"  # text, textarea, date all become text fields
+                ftype = "Tx"
 
+            name = w["name"]
             parent_ref = make_parent(name, ftype)
             parent_obj = parent_ref.get_object()
 
-            # Create widget annotation
             widget = DictionaryObject()
             widget[NameObject("/Type")] = NameObject("/Annot")
             widget[NameObject("/Subtype")] = NameObject("/Widget")
@@ -244,25 +329,28 @@ def overlay_form_fields(coords):
                 FloatObject(x_pt), FloatObject(y_pt),
                 FloatObject(x_pt + ww_pt), FloatObject(y_pt + hh_pt)
             ])
-            widget[NameObject("/F")] = NumberObject(4)  # PrintAnnot
+            widget[NameObject("/F")] = NumberObject(4)  # PrintAnnot flag
             widget[NameObject("/Parent")] = parent_ref
             widget[NameObject("/P")] = page_ref
-            # Visual: transparent border, no fill (we already drew the box via HTML/print)
             widget[NameObject("/MK")] = DictionaryObject()
-            # Light border for click-target visibility in some readers
             widget[NameObject("/BS")] = DictionaryObject({
                 NameObject("/W"): NumberObject(0),
                 NameObject("/S"): NameObject("/S"),
             })
 
-            # Type-specific extras
             if ftype == "Ch" and w.get("options"):
-                # Embed dropdown options
                 opts = ArrayObject([TextStringObject(o) for o in w["options"] if o])
                 parent_obj[NameObject("/Opt")] = opts
+
             if ftype == "Btn":
-                # Checkbox: needs /AS = /Off by default, /AP for on/off appearances
+                # Fix #1: proper appearance dictionary — Adobe needs /AP /N /Off and /AP /N /Yes
                 widget[NameObject("/AS")] = NameObject("/Off")
+                ap_n = DictionaryObject()
+                ap_n[NameObject("/Off")] = off_xobj
+                ap_n[NameObject("/Yes")] = on_xobj
+                ap = DictionaryObject()
+                ap[NameObject("/N")] = ap_n
+                widget[NameObject("/AP")] = ap
 
             widget_ref = writer._add_object(widget)
             parent_obj["/Kids"].append(widget_ref)
@@ -277,10 +365,15 @@ def overlay_form_fields(coords):
     acroform[NameObject("/DA")] = TextStringObject("/Helv 10 Tf 0 g")
     root[NameObject("/AcroForm")] = acroform
 
-    # Write out
     with open(OUT_FINAL_PDF, "wb") as f:
         writer.write(f)
+
+    n_checkboxes = sum(
+        1 for hp in coords for w in hp["widgets"] if w["type"] == "checkbox"
+    )
     print(f"    overlaid:    {total_added} widget annotations")
+    print(f"    checkboxes:  {n_checkboxes} with proper /AP appearance streams")
+    print(f"    overflow:    {overflow_widgets_fixed} widgets routed to overflow PDF pages")
     print(f"    fields:      {len(parents)} unique field names (proper /Kids merge)")
     print(f"    output:      {OUT_FINAL_PDF}")
     return OUT_FINAL_PDF
